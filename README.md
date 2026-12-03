@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pahang Homestay
 
-## Getting Started
+Booking website and admin for two homestays in Pahang:
 
-First, run the development server:
+- **Jafri's Homestay**, Indera Sempurna, Kuantan
+- **Aviey Premium Stay**, Arabian Bay Resort, Gambang
+
+Guests pick their dates and send the booking, then WhatsApp opens with the details. The owner confirms bookings, blocks dates, sets prices and uploads photos at `/admin`.
+
+## Run it
 
 ```bash
+npm install
+cp .env.example .env    # then set your own admin password and secret
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The database (`data/homestay.db`) is created and filled with both stays on the first run.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Admin: http://localhost:3000/admin, using `ADMIN_USER` / `ADMIN_PASSWORD` from `.env`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Settings
 
-## Learn More
+| Variable         | What it does                        |
+| ---------------- | ----------------------------------- |
+| `ADMIN_USER`     | Admin username (used on first run)  |
+| `ADMIN_PASSWORD` | Admin password (used on first run)  |
+| `SESSION_SECRET` | Signs the admin login cookie        |
 
-To learn more about Next.js, take a look at the following resources:
+## Built with
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, Tailwind CSS 4, SQLite with Drizzle, Leaflet and OpenStreetMap.

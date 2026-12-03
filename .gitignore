@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# app data: SQLite db is created + seeded on first run; uploads come from the admin
+/data/
+/public/uploads/
+
+# local agent/editor settings
+.claude/settings.local.json
