@@ -1,0 +1,301 @@
+/*
+ * Hallmark stamp
+ * theme: custom "kampung olive" from the owner's palette (#F3F6F4 #7D8D39 #5B6E2C #FF5A22)
+ * posture: full palette. off-white = paper, sage = wells/tints, orange = accent + the one primary action, olive = "yes/confirmed/go"
+ * tokens are named by role (well, tint, accent, go), so a palette swap only changes values here
+ * type: Bricolage Grotesque (display, 700) + Instrument Sans (body, 400/600). 3 weights total
+ * motion: transform/opacity only, 120/220/420ms, one reveal (map pin drop), reduced-motion safe
+ * surfaces: whitespace > hairline > sage well > card (border only, no shadow on cards)
+ */
+@import "tailwindcss";
+
+:root {
+  --paper: #f3f6f4;
+  --well: #e4eade;
+  --well-deep: #d3dcc6;
+  --tint: #c8d39a;
+  --tint-soft: #e8eed6;
+  --accent: #ff5a22;
+  --accent-deep: #c2410c;
+  --go: #7d8d39;
+  --go-deep: #5b6e2c;
+  --ink: #1f2617;
+  --ink-soft: #555e48;
+  --line: #d9e0d5;
+  --danger: #b42318;
+  --white: #fbfcfb;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-well: var(--well);
+  --color-well-deep: var(--well-deep);
+  --color-tint: var(--tint);
+  --color-tint-soft: var(--tint-soft);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-go: var(--go);
+  --color-go-deep: var(--go-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-white: var(--white);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Leaflet ---------- */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--well);
+  z-index: 0;
+}
+
+.map-warm .leaflet-tile-pane {
+  filter: grayscale(0.55) sepia(0.25) hue-rotate(30deg) saturate(0.95) brightness(1.04) contrast(0.92);
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--paper) 85%, transparent) !important;
+  color: var(--ink-soft) !important;
+  font-size: 11px;
+}
+
+.leaflet-control-zoom a {
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+}
+
+.jafri-pin {
+  background: none;
+  border: none;
+}
+
+.jafri-pin .pin-body {
+  transform-origin: 50% 100%;
+  animation: pin-drop 620ms var(--ease-out) both;
+}
+
+.jafri-pin .pin-shadow {
+  transform-origin: 50% 50%;
+  animation: pin-shadow 620ms var(--ease-out) both;
+}
+
+.jafri-pin .pin-label {
+  animation: pin-label 420ms var(--ease-out) 520ms both;
+}
+
+@keyframes pin-drop {
+  0% {
+    transform: translateY(-36px) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.04, 0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pin-shadow {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pin-label {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- DayPicker ---------- */
+.rdp-root {
+  --rdp-accent-color: var(--ink);
+  --rdp-accent-background-color: var(--tint-soft);
+  --rdp-day-height: 3.25rem;
+  --rdp-day-width: 100%;
+  --rdp-day_button-height: 3.1rem;
+  --rdp-day_button-width: 100%;
+  --rdp-day_button-border-radius: 0.75rem;
+  --rdp-selected-border: 0;
+  --rdp-today-color: var(--accent-deep);
+  --rdp-range_middle-background-color: var(--tint-soft);
+  --rdp-range_start-date-background-color: var(--ink);
+  --rdp-range_end-date-background-color: var(--ink);
+  --rdp-range_start-background: transparent;
+  --rdp-range_end-background: transparent;
+  --rdp-months-gap: 2.5rem;
+  margin: 0;
+  width: 100%;
+}
+
+.rdp-months {
+  max-width: none;
+  width: 100%;
+}
+
+.rdp-month {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rdp-month_grid {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.rdp-month_caption {
+  font-family: var(--font-display-face), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.rdp-weekday {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.rdp-chevron {
+  fill: var(--ink);
+}
+
+.rdp-day_button {
+  transition: background-color 120ms var(--ease-out);
+}
+
+.rdp-day:not(.rdp-disabled):not(.sel-edge) .rdp-day_button:hover {
+  background: var(--well);
+}
+
+.sel-mid {
+  background: var(--tint-soft);
+}
+
+.sel-mid .rdp-day_button {
+  border-radius: 0;
+}
+
+.sel-edge .rdp-day_button {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sel-edge .day-price {
+  color: var(--well);
+}
+
+.rdp-disabled .rdp-day_button {
+  cursor: not-allowed;
+}
+
+/* booked nights: soft hatched */
+.rdp-booked .rdp-day_button,
+.booked-swatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--accent) 35%, transparent) 5px 6px
+  );
+}
+
+/* ---------- details/summary ---------- */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-plus {
+  transition: transform 220ms var(--ease-out);
+}
+
+/* ---------- dialog ---------- */
+dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

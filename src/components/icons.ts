@@ -1,0 +1,67 @@
+import {
+  BedDouble,
+  Sofa,
+  Armchair,
+  Shirt,
+  Refrigerator,
+  CookingPot,
+  UtensilsCrossed,
+  WashingMachine,
+  Droplets,
+  Tv,
+  Wheat,
+  Coffee,
+  Wind,
+  Flame,
+  Wifi,
+  Car,
+  Bath,
+  LogIn,
+  LogOut,
+  Wallet,
+  Clock,
+  Users,
+  Ban,
+  Sparkles,
+  KeyRound,
+  Waves,
+  Building2,
+  type LucideIcon,
+} from "lucide-react";
+
+/** Icon keys stored in the property's amenities/rules JSON. */
+export const ICONS: Record<string, LucideIcon> = {
+  bed: BedDouble,
+  sofa: Sofa,
+  armchair: Armchair,
+  shirt: Shirt,
+  refrigerator: Refrigerator,
+  "cooking-pot": CookingPot,
+  utensils: UtensilsCrossed,
+  rice: Wheat,
+  kettle: Coffee,
+  "washing-machine": WashingMachine,
+  droplets: Droplets,
+  tv: Tv,
+  iron: Flame,
+  wind: Wind,
+  wifi: Wifi,
+  car: Car,
+  bath: Bath,
+  login: LogIn,
+  logout: LogOut,
+  wallet: Wallet,
+  clock: Clock,
+  users: Users,
+  ban: Ban,
+  sparkles: Sparkles,
+  key: KeyRound,
+  pool: Waves,
+  building: Building2,
+};
+
+export const ICON_KEYS = Object.keys(ICONS);
+
+export function iconFor(key: string): LucideIcon {
+  return ICONS[key] ?? Sparkles;
+}
