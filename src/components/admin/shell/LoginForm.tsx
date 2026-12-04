@@ -3,8 +3,8 @@
 import { useActionState } from "react";
 import { Loader2 } from "lucide-react";
 import { loginAction } from "@/src/lib/auth/actions";
-import { HouseArt } from "@/src/components/site/HouseArt";
-import { Field, inputCls } from "./ui";
+import { HouseArt } from "@/src/components/site/shared/StayArt";
+import { Field, inputCls } from "../ui/primitives";
 
 export function LoginForm({ from }: { from: string }) {
   const [state, action, pending] = useActionState(loginAction, { error: null });

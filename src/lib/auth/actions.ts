@@ -7,23 +7,22 @@ import { getDb } from "@/src/lib/db";
 import { admins } from "@/src/lib/db/schema";
 import { createSession, destroySession } from "./session";
 
-export async function loginAction(
-  _prev: { error: string | null },
-  formData: FormData
-): Promise<{ error: string | null }> {
+type LoginState = { error: string | null };
+
+function safeRedirectTarget(from: FormDataEntryValue | null): string {
+  const target = String(from ?? "/admin");
+  return target.startsWith("/admin") && target !== "/admin/login" ? target : "/admin";
+}
+
+export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const username = String(formData.get("username") ?? "");
   const password = String(formData.get("password") ?? "");
 
-  const db = getDb();
-  const row = db.select().from(admins).where(eq(admins.username, username)).all()[0];
-
-  if (!row || !bcrypt.compareSync(password, row.passwordHash)) {
-    return { error: "invalid" };
-  }
+  const [admin] = await getDb().select().from(admins).where(eq(admins.username, username)).limit(1);
+  if (!admin || !(await bcrypt.compare(password, admin.passwordHash))) return { error: "invalid" };
 
   await createSession(username);
-  const from = String(formData.get("from") ?? "/admin");
-  redirect(from.startsWith("/admin") && from !== "/admin/login" ? from : "/admin");
+  redirect(safeRedirectTarget(formData.get("from")));
 }
 
 export async function logoutAction() {
