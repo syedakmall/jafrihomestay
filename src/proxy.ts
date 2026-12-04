@@ -1,35 +1,17 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { jwtVerify } from "jose";
-
-const COOKIE_NAME = "jafri_admin";
-const secret = new TextEncoder().encode(
-  process.env.SESSION_SECRET || "dev-secret-change-me"
-);
+import { NextResponse, type NextRequest } from "next/server";
+import { SESSION_COOKIE, readSessionToken } from "@/src/lib/auth/token";
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (pathname.startsWith("/admin/login")) return NextResponse.next();
 
-  if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
-    const token = req.cookies.get(COOKIE_NAME)?.value;
-    let valid = false;
-    if (token) {
-      try {
-        const { payload } = await jwtVerify(token, secret);
-        valid = payload.role === "admin";
-      } catch {
-        valid = false;
-      }
-    }
-    if (!valid) {
-      const url = req.nextUrl.clone();
-      url.pathname = "/admin/login";
-      url.searchParams.set("from", pathname);
-      return NextResponse.redirect(url);
-    }
-  }
+  const session = await readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+  if (session) return NextResponse.next();
 
-  return NextResponse.next();
+  const url = req.nextUrl.clone();
+  url.pathname = "/admin/login";
+  url.searchParams.set("from", pathname);
+  return NextResponse.redirect(url);
 }
 
 export const config = {
