@@ -1,47 +1,29 @@
-/** Pure date/price helpers, safe for client and server. */
+import { eachNight, parseISODate, toISODate } from "./dates";
 
 export type RateRules = {
   baseRate: number;
   weekendRate: number;
-  overrides: { startDate: string; endDate: string; rate: number; label?: string }[];
+  overrides: { startDate: string; endDate: string; rate: number }[];
 };
 
-export function iso(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+export function rulesFor(
+  property: { baseRate: number; weekendRate: number },
+  overrides: RateRules["overrides"]
+): RateRules {
+  return { baseRate: property.baseRate, weekendRate: property.weekendRate, overrides };
 }
 
-export function fromISO(s: string): Date {
-  const [y, m, d] = s.split("-").map(Number);
-  return new Date(y, m - 1, d);
+export function rateFor(rules: RateRules, date: Date): number {
+  const key = toISODate(date);
+  const override = rules.overrides.find((o) => key >= o.startDate && key <= o.endDate);
+  if (override) return override.rate;
+  const weekday = date.getDay();
+  return weekday === 5 || weekday === 6 ? rules.weekendRate : rules.baseRate;
 }
 
-export function addDays(d: Date, n: number): Date {
-  const x = new Date(d);
-  x.setDate(x.getDate() + n);
-  return x;
-}
+export type Quote = { nights: { date: string; rate: number }[]; total: number };
 
-export function nightsBetween(a: Date, b: Date): number {
-  return Math.round((fromISO(iso(b)).getTime() - fromISO(iso(a)).getTime()) / 86400000);
-}
-
-/** Price for the night that starts on `d`. Fri and Sat nights use the weekend rate. */
-export function rateFor(rules: RateRules, d: Date): { rate: number; label?: string } {
-  const key = iso(d);
-  for (const o of rules.overrides) {
-    if (key >= o.startDate && key <= o.endDate) return { rate: o.rate, label: o.label };
-  }
-  const day = d.getDay();
-  return { rate: day === 5 || day === 6 ? rules.weekendRate : rules.baseRate };
-}
-
-export function quote(rules: RateRules, from: Date, to: Date) {
-  const nights: { date: string; rate: number }[] = [];
-  for (let d = new Date(from); d < to; d = addDays(d, 1)) {
-    nights.push({ date: iso(d), rate: rateFor(rules, d).rate });
-  }
-  return { nights, total: nights.reduce((s, n) => s + n.rate, 0) };
+export function quote(rules: RateRules, checkIn: string, checkOut: string): Quote {
+  const nights = eachNight(checkIn, checkOut).map((date) => ({ date, rate: rateFor(rules, parseISODate(date)) }));
+  return { nights, total: nights.reduce((sum, n) => sum + n.rate, 0) };
 }
