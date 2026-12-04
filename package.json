@@ -6,18 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "preview": "set -a && . ./.env && set +a && export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=$DATABASE_URL NEXT_PUBLIC_SITE_URL=https://jafrihomestay.gelung.dev && opennextjs-cloudflare build && printf 'gambang/\\n' > .open-next/assets/.assetsignore && opennextjs-cloudflare preview",
+    "deploy": "set -a && . ./.env && set +a && export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=$DATABASE_URL NEXT_PUBLIC_SITE_URL=https://jafrihomestay.gelung.dev && opennextjs-cloudflare build && printf 'gambang/\\n' > .open-next/assets/.assetsignore && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@types/leaflet": "^1.9.23",
     "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.2.0",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "jose": "^6.2.19",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.85.0",
     "next": "16.4.6",
+    "postgres": "^4.2.0",
     "react": "19.3.0",
     "react-day-picker": "^10.0.2",
     "react-dom": "19.3.0",
@@ -26,14 +29,13 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/bcryptjs": "^2.4.6",
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.171.0"
   }
 }

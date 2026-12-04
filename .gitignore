@@ -41,9 +41,16 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 
-# app data: SQLite db is created + seeded on first run; uploads come from the admin
+# old local SQLite data (the app now uses Supabase)
 /data/
-/public/uploads/
+
+# Cloudflare build output and local state
+/.open-next/
+/.wrangler/
+.dev.vars*
 
 # local agent/editor settings
 .claude/settings.local.json
+
+# local agent planning state
+.ilmu/
