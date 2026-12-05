@@ -1,6 +1,7 @@
 import { getAdminProperty } from "@/src/lib/admin/current";
+import { GalleryClient } from "@/src/components/admin/gallery/GalleryClient";
 
-import { GalleryClient } from "@/src/components/admin/GalleryClient";
+export const metadata = { title: "Photos" };
 
 export default async function AdminGallery() {
   const data = await getAdminProperty();
@@ -8,14 +9,8 @@ export default async function AdminGallery() {
     <GalleryClient
       key={data.property.id}
       propertyId={data.property.id}
-      rooms={data.rooms.map((r) => ({ id: r.id, name: r.name, sort: r.sort }))}
-      images={data.images.map((i) => ({
-        id: i.id,
-        roomId: i.roomId,
-        path: i.path,
-        caption: i.caption,
-        sort: i.sort,
-      }))}
+      rooms={data.rooms.map(({ id, name }) => ({ id, name }))}
+      images={data.images.map(({ id, roomId, path, caption, sort }) => ({ id, roomId, path, caption, sort }))}
     />
   );
 }
