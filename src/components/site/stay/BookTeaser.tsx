@@ -1,51 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useLocale } from "@/src/i18n/LocaleContext";
-import { addDays, iso, rateFor, type RateRules } from "@/src/lib/pricing";
+import { useLocale } from "@/src/i18n/LocaleProvider";
+import { useIsClient } from "@/src/hooks/useIsClient";
+import { addDays, startOfToday, toISODate } from "@/src/lib/dates";
+import { rateFor, type RateRules } from "@/src/lib/pricing";
+import { Container, primaryButton } from "../shared/ui";
 
-const DAYS = { bm: ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"], en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] };
+const DAYS_SHOWN = 14;
 
-/** Next two weeks at a glance; tapping a free night opens the booking page with it as check-in. */
+const WEEKDAYS = {
+  bm: ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"],
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+};
+
+function nextDays(): Date[] {
+  const today = startOfToday();
+  return Array.from({ length: DAYS_SHOWN }, (_, i) => addDays(today, i));
+}
+
 export function BookTeaser({ bookHref, rules, unavailableDates }: { bookHref: string; rules: RateRules; unavailableDates: string[] }) {
   const { t, locale } = useLocale();
-  // dates depend on the visitor's clock, so build them after mount
-  const [days, setDays] = useState<Date[]>([]);
-  useEffect(() => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDays(Array.from({ length: 14 }, (_, i) => addDays(today, i)));
-  }, []);
+  const days = useIsClient() ? nextDays() : [];
   const taken = new Set(unavailableDates);
 
   return (
     <section className="py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <Container>
         <div className="rounded-[2rem] bg-ink px-6 py-10 text-well sm:px-10 md:py-14">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 className="font-display text-4xl tracking-[-0.02em] text-white sm:text-5xl">{t.teaser.title}</h2>
               <p className="mt-4 max-w-lg text-lg text-well/80">{t.teaser.lead}</p>
             </div>
-            <Link
-              href={bookHref}
-              className="inline-flex h-12 items-center rounded-full bg-accent px-6 font-semibold text-ink transition-transform duration-200 ease-out hover:-translate-y-0.5"
-            >
+            <Link href={bookHref} className={`${primaryButton} h-12 px-6`}>
               {t.teaser.cta}
             </Link>
           </div>
 
           <ul className="mt-10 flex min-h-[5.5rem] gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
-            {days.map((d) => {
-              const key = iso(d);
+            {days.map((day) => {
+              const key = toISODate(day);
               const isTaken = taken.has(key);
               const label = (
                 <>
-                  <span className="text-xs text-well/70">{DAYS[locale][d.getDay()]}</span>
-                  <span className="num font-display text-2xl">{d.getDate()}</span>
-                  <span className="num text-xs">{isTaken ? t.teaser.taken : `RM${rateFor(rules, d).rate}`}</span>
+                  <span className="text-xs text-well/70">{WEEKDAYS[locale][day.getDay()]}</span>
+                  <span className="num font-display text-2xl">{day.getDate()}</span>
+                  <span className="num text-xs">{isTaken ? t.teaser.taken : `RM${rateFor(rules, day)}`}</span>
                 </>
               );
               return (
@@ -67,7 +68,7 @@ export function BookTeaser({ bookHref, rules, unavailableDates }: { bookHref: st
             })}
           </ul>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
