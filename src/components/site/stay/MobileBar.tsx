@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale } from "@/src/i18n/LocaleContext";
+import { useLocale } from "@/src/i18n/LocaleProvider";
+import { primaryButton } from "../shared/ui";
 
-/** Phone-only bar so the booking page is always one tap away. */
 export function MobileBar({ baseRate, bookHref }: { baseRate: number; bookHref: string }) {
   const { t } = useLocale();
 
@@ -13,7 +13,7 @@ export function MobileBar({ baseRate, bookHref }: { baseRate: number; bookHref: 
         <span className="num font-display text-lg">RM{baseRate}</span>{" "}
         <span className="text-sm text-ink-soft">{t.hero.perNight}</span>
       </span>
-      <Link href={bookHref} className="inline-flex h-11 items-center rounded-full bg-accent px-5 font-semibold text-ink">
+      <Link href={bookHref} className={`${primaryButton} h-11 px-5`}>
         {t.nav.checkDates}
       </Link>
     </div>
