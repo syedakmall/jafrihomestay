@@ -29,7 +29,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Icon keys stored in the property's amenities/rules JSON. */
 export const ICONS: Record<string, LucideIcon> = {
   bed: BedDouble,
   sofa: Sofa,
