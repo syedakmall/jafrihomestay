@@ -1,22 +1,17 @@
 import { getAdminProperty } from "@/src/lib/admin/current";
+import { RatesClient } from "@/src/components/admin/rates/RatesClient";
 
-import { RatesClient } from "@/src/components/admin/RatesClient";
+export const metadata = { title: "Prices" };
 
 export default async function AdminRates() {
-  const data = await getAdminProperty();
+  const { property, rateOverrides } = await getAdminProperty();
   return (
     <RatesClient
-      key={data.property.id}
-      propertyId={data.property.id}
-      baseRate={data.property.baseRate}
-      weekendRate={data.property.weekendRate}
-      overrides={data.rateOverrides.map((o) => ({
-        id: o.id,
-        startDate: o.startDate,
-        endDate: o.endDate,
-        rate: o.rate,
-        label: o.label,
-      }))}
+      key={property.id}
+      propertyId={property.id}
+      baseRate={property.baseRate}
+      weekendRate={property.weekendRate}
+      overrides={rateOverrides.map(({ id, startDate, endDate, rate, label }) => ({ id, startDate, endDate, rate, label }))}
     />
   );
 }
