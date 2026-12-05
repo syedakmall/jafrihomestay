@@ -2,8 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { Trash2 } from "lucide-react";
-import { setBaseRates, addRateOverride, deleteRateOverride } from "@/src/lib/admin/actions";
-import { PageHeader, Panel, Field, btn, inputCls, niceDate } from "./ui";
+import { addRateOverride, deleteRateOverride, setBaseRates } from "@/src/lib/admin/actions/rates";
+import { shortDate } from "@/src/lib/dates";
+import { Field, Notice, PageHeader, Panel, btn, inputCls, type Message } from "../ui/primitives";
+
+const EMPTY_OVERRIDE = { start: "", end: "", rate: 250, label: "" };
 
 type Override = { id: number; startDate: string; endDate: string; rate: number; label: string };
 
@@ -20,8 +23,8 @@ export function RatesClient({
 }) {
   const [base, setBase] = useState(baseRate);
   const [weekend, setWeekend] = useState(weekendRate);
-  const [n, setN] = useState({ start: "", end: "", rate: 250, label: "" });
-  const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const [draft, setDraft] = useState(EMPTY_OVERRIDE);
+  const [msg, setMsg] = useState<Message | null>(null);
   const [busy, start] = useTransition();
   const dirty = base !== baseRate || weekend !== weekendRate;
 
@@ -35,11 +38,11 @@ export function RatesClient({
 
   const add = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!n.start || !n.end || n.start > n.end) return setMsg({ kind: "err", text: "The end date must be on or after the start date." });
+    if (!draft.start || !draft.end || draft.start > draft.end) return setMsg({ kind: "err", text: "The end date must be on or after the start date." });
     start(async () => {
-      const res = await addRateOverride(propertyId, n.start, n.end, Number(n.rate), n.label);
+      const res = await addRateOverride(propertyId, draft.start, draft.end, Number(draft.rate), draft.label);
       if (res.ok) {
-        setN({ start: "", end: "", rate: 250, label: "" });
+        setDraft(EMPTY_OVERRIDE);
         setMsg({ kind: "ok", text: "Special price added." });
       } else setMsg({ kind: "err", text: "Couldn't add that price." });
     });
@@ -51,11 +54,7 @@ export function RatesClient({
     <div>
       <PageHeader title="Prices" lead="What guests pay per night. Special prices win over the normal ones." />
 
-      {msg && (
-        <p role="status" className={`mb-6 rounded-2xl bg-white px-4 py-3 text-sm ${msg.kind === "err" ? "text-danger" : ""}`}>
-          {msg.text}
-        </p>
-      )}
+      <Notice message={msg} className="mb-6" />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Panel title="Normal nights">
@@ -80,7 +79,7 @@ export function RatesClient({
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{o.label || "Special price"}</p>
                     <p className="num text-sm text-ink-soft">
-                      {niceDate(o.startDate, false)} to {niceDate(o.endDate, false)} {o.endDate.slice(0, 4)}
+                      {shortDate(o.startDate, false)} to {shortDate(o.endDate, false)} {o.endDate.slice(0, 4)}
                     </p>
                   </div>
                   <span className="num font-display text-xl">RM{o.rate}</span>
@@ -99,16 +98,16 @@ export function RatesClient({
 
           <form onSubmit={add} className="mt-5 grid gap-3 rounded-2xl bg-paper p-4 sm:grid-cols-2">
             <Field label="Name" htmlFor="o-label">
-              <input id="o-label" value={n.label} onChange={(e) => setN({ ...n, label: e.target.value })} placeholder="Cuti sekolah" className={inputCls} />
+              <input id="o-label" value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} placeholder="Cuti sekolah" className={inputCls} />
             </Field>
             <Field label="Price per night (RM)" htmlFor="o-rate">
-              <input id="o-rate" type="number" min={0} value={n.rate} onChange={(e) => setN({ ...n, rate: Number(e.target.value) })} className={inputCls} />
+              <input id="o-rate" type="number" min={0} value={draft.rate} onChange={(e) => setDraft({ ...draft, rate: Number(e.target.value) })} className={inputCls} />
             </Field>
             <Field label="First night" htmlFor="o-start">
-              <input id="o-start" type="date" required value={n.start} onChange={(e) => setN({ ...n, start: e.target.value })} className={inputCls} />
+              <input id="o-start" type="date" required value={draft.start} onChange={(e) => setDraft({ ...draft, start: e.target.value })} className={inputCls} />
             </Field>
             <Field label="Last night" htmlFor="o-end">
-              <input id="o-end" type="date" required min={n.start || undefined} value={n.end} onChange={(e) => setN({ ...n, end: e.target.value })} className={inputCls} />
+              <input id="o-end" type="date" required min={draft.start || undefined} value={draft.end} onChange={(e) => setDraft({ ...draft, end: e.target.value })} className={inputCls} />
             </Field>
             <div>
               <button type="submit" disabled={busy} className={btn.secondary}>Add special price</button>
