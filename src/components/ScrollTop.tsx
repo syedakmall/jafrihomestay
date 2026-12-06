@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-/** Every new page opens at the top (unless the link points at a #section). */
 export function ScrollTop() {
   const pathname = usePathname();
   useEffect(() => {
