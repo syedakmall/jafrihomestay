@@ -1,4 +1,5 @@
-import type { PropertyData } from "@/src/lib/db/queries";
+import type { PropertyData } from "@/src/lib/db/properties";
+import { bedroomCount } from "@/src/lib/property";
 import { waNumber } from "@/src/lib/wa";
 
 export function JsonLd({ data }: { data: PropertyData }) {
@@ -20,10 +21,9 @@ export function JsonLd({ data }: { data: PropertyData }) {
     priceRange: `RM${property.baseRate} per night`,
     checkinTime: property.checkInTime,
     checkoutTime: property.checkOutTime,
-    ...(rooms.some((r) => r.bed) ? { numberOfRooms: rooms.filter((r) => r.bed).length } : {}),
+    ...(bedroomCount(rooms) > 0 ? { numberOfRooms: bedroomCount(rooms) } : {}),
     amenityFeature: data.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a.en })),
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, "\\u003c") }} />;
 }
 
-export default JsonLd;
