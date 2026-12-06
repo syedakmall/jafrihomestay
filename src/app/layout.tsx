@@ -4,6 +4,7 @@ import "react-day-picker/style.css";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import { ScrollTop } from "@/src/components/ScrollTop";
+import { siteUrl } from "@/src/lib/site";
 
 const display = Bricolage_Grotesque({
   variable: "--font-display-face",
@@ -20,6 +21,7 @@ const body = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Homestay Kuantan & Gambang, Pahang",
     template: "%s",
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
     description: "Dua tempat menginap di Pahang. RM200 semalam.",
     type: "website",
     locale: "ms_MY",
+    images: [{ url: "/photos/indera-sempurna.webp", width: 1200, height: 900, alt: "Jafri's Homestay Indera Sempurna" }],
   },
   robots: { index: true, follow: true },
 };

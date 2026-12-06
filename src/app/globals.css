@@ -1,12 +1,3 @@
-/*
- * Hallmark stamp
- * theme: custom "kampung olive" from the owner's palette (#F3F6F4 #7D8D39 #5B6E2C #FF5A22)
- * posture: full palette. off-white = paper, sage = wells/tints, orange = accent + the one primary action, olive = "yes/confirmed/go"
- * tokens are named by role (well, tint, accent, go), so a palette swap only changes values here
- * type: Bricolage Grotesque (display, 700) + Instrument Sans (body, 400/600). 3 weights total
- * motion: transform/opacity only, 120/220/420ms, one reveal (map pin drop), reduced-motion safe
- * surfaces: whitespace > hairline > sage well > card (border only, no shadow on cards)
- */
 @import "tailwindcss";
 
 :root {
@@ -95,7 +86,6 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Leaflet ---------- */
 .leaflet-container {
   height: 100%;
   width: 100%;
@@ -104,7 +94,7 @@ p {
   z-index: 0;
 }
 
-.map-warm .leaflet-tile-pane {
+.map-muted .leaflet-tile-pane {
   filter: grayscale(0.55) sepia(0.25) hue-rotate(30deg) saturate(0.95) brightness(1.04) contrast(0.92);
 }
 
@@ -120,22 +110,80 @@ p {
   border-color: var(--line) !important;
 }
 
-.jafri-pin {
+.stay-pin {
   background: none;
   border: none;
 }
 
-.jafri-pin .pin-body {
-  transform-origin: 50% 100%;
-  animation: pin-drop 620ms var(--ease-out) both;
+.stay-pin-frame {
+  position: relative;
+  width: 56px;
+  height: 72px;
 }
 
-.jafri-pin .pin-shadow {
+.stay-pin-shadow {
+  position: absolute;
+  left: 16px;
+  bottom: 2px;
+  width: 24px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  filter: blur(2px);
   transform-origin: 50% 50%;
   animation: pin-shadow 620ms var(--ease-out) both;
 }
 
-.jafri-pin .pin-label {
+.stay-pin-body {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: pin-drop 620ms var(--ease-out) both;
+}
+
+.stay-pin-body path,
+.stay-pin-body circle {
+  stroke: var(--ink);
+  stroke-linejoin: round;
+}
+
+.stay-pin-drop {
+  fill: var(--accent);
+  stroke-width: 2.5;
+}
+
+.stay-pin-face {
+  fill: var(--white);
+  stroke-width: 2;
+}
+
+.stay-pin-roof {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.stay-pin-wall {
+  fill: var(--go);
+  stroke-width: 2;
+}
+
+.stay-pin-door {
+  fill: var(--ink);
+}
+
+.stay-pin-label {
+  position: absolute;
+  left: 54px;
+  top: 8px;
+  white-space: nowrap;
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 600 14px/1.2 var(--font-body), system-ui, sans-serif;
   animation: pin-label 420ms var(--ease-out) 520ms both;
 }
 
@@ -175,7 +223,6 @@ p {
   }
 }
 
-/* ---------- DayPicker ---------- */
 .rdp-root {
   --rdp-accent-color: var(--ink);
   --rdp-accent-background-color: var(--tint-soft);
@@ -257,7 +304,6 @@ p {
   cursor: not-allowed;
 }
 
-/* booked nights: soft hatched */
 .rdp-booked .rdp-day_button,
 .booked-swatch {
   background-image: repeating-linear-gradient(
@@ -267,7 +313,6 @@ p {
   );
 }
 
-/* ---------- details/summary ---------- */
 details > summary {
   list-style: none;
   cursor: pointer;
@@ -282,7 +327,43 @@ details[open] .faq-plus {
   transition: transform 220ms var(--ease-out);
 }
 
-/* ---------- dialog ---------- */
+@page receipt {
+  size: A4 portrait;
+  margin: 16mm;
+}
+.receipt-page {
+  page: receipt;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  body {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}
+
+@keyframes card-cross {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 dialog::backdrop {
   background: color-mix(in srgb, var(--ink) 55%, transparent);
 }
