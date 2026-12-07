@@ -1,4 +1,4 @@
-import { CalendarCheck, CalendarDays, House, Image as ImageIcon, NotebookText, Sun, Tag, type LucideIcon } from "lucide-react";
+import { CalendarCheck, CalendarDays, House, Image as ImageIcon, NotebookText, ReceiptText, Sun, Tag, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -10,6 +10,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/admin/content", label: "House info", icon: House },
   { href: "/admin/gallery", label: "Photos", icon: ImageIcon },
   { href: "/admin/ledger", label: "Ledger book", icon: NotebookText },
+  { href: "/admin/receipts", label: "Receipts", icon: ReceiptText },
 ];
 
 export const PHONE_TABS = 4;
