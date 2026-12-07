@@ -10,6 +10,5 @@
   },
   "routes": [{ "pattern": "jafrihomestay.gelung.dev", "custom_domain": true }],
   "workers_dev": false,
-  "observability": { "enabled": true },
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "261cb52a83cb445caa105400ce231662" }]
+  "observability": { "enabled": true }
 }

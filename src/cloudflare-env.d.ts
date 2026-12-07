@@ -1,7 +1,7 @@
-// Bindings this app adds to the Worker (see wrangler.jsonc).
+// Secrets and bindings this app reads from the Worker env.
 declare global {
   interface CloudflareEnv {
-    HYPERDRIVE?: { connectionString: string };
+    DATABASE_URL?: string;
   }
 }
 

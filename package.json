@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "preview": "set -a && . ./.env && set +a && export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=$DATABASE_URL NEXT_PUBLIC_SITE_URL=https://jafrihomestay.gelung.dev && opennextjs-cloudflare build && printf 'gambang/\\n' > .open-next/assets/.assetsignore && opennextjs-cloudflare preview",
-    "deploy": "set -a && . ./.env && set +a && export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=$DATABASE_URL NEXT_PUBLIC_SITE_URL=https://jafrihomestay.gelung.dev && opennextjs-cloudflare build && printf 'gambang/\\n' > .open-next/assets/.assetsignore && opennextjs-cloudflare deploy"
+    "preview": "set -a && . ./.env && set +a && export NEXT_PUBLIC_SITE_URL=https://jafrihomestay.gelung.dev && opennextjs-cloudflare build && printf 'gambang/\\n' > .open-next/assets/.assetsignore && opennextjs-cloudflare preview",
+    "deploy": "set -a && . ./.env && set +a && export NEXT_PUBLIC_SITE_URL=https://jafrihomestay.gelung.dev && opennextjs-cloudflare build && printf 'gambang/\\n' > .open-next/assets/.assetsignore && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.20",

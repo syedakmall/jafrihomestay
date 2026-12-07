@@ -90,7 +90,7 @@ Your local copy uses whatever database `DATABASE_URL` points to. If that is the 
 
 ## Deploy
 
-The site runs on Cloudflare Workers and reaches Supabase through Hyperdrive (set up in `wrangler.jsonc`).
+The site runs on Cloudflare Workers and connects straight to Supabase with the same `DATABASE_URL` as your `.env`.
 
 First time only:
 
@@ -100,6 +100,10 @@ npx wrangler login
 
 ```bash
 npx wrangler secret put SESSION_SECRET
+```
+
+```bash
+npx wrangler secret put DATABASE_URL
 ```
 
 Then, for every release:
