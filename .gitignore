@@ -50,7 +50,8 @@ next-env.d.ts
 .dev.vars*
 
 # local agent/editor settings
-.claude/settings.local.json
+.claude/
+AGENTS.md
 
 # local agent planning state
 .ilmu/
